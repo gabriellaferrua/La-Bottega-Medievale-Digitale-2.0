@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>LA BOTTEGA MEDIOEVALE DIGITALE 2.0</title>
+    <style>
+        /* BASE CAA: Massima leggibilità */
+        body, html { 
+            margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
+            font-family: 'Verdana', sans-serif; 
+            background-image: url("sfondo.jpg"); 
+            background-size: cover; 
+            background-position: center;
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            justify-content: center; 
+            text-transform: uppercase;
+        }
+        
+        h1 { 
+            font-size: 3rem; 
+            color: #FFD700; 
+            text-align: center; 
+            text-shadow: 3px 3px 15px #000; 
+            margin-bottom: 50px;
+            max-width: 85%;
+            background: rgba(0,0,0,0.6);
+            padding: 20px;
+            border-radius: 20px;
+        }
+
+        /* EFFETTO DI AIUTO VISIVO */
+        @keyframes pulsazione-glow {
+            0% { filter: drop-shadow(0 0 5px rgba(255, 215, 0, 0.4)); }
+            50% { filter: drop-shadow(0 0 25px rgba(255, 215, 0, 0.9)); }
+            100% { filter: drop-shadow(0 0 5px rgba(255, 215, 0, 0.4)); }
+        }
+
+        .icona-gold {
+            width: 150px;
+            cursor: pointer;
+            transition: transform 0.4s ease;
+            animation: pulsazione-glow 2s infinite;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .icona-gold:hover {
+            transform: scale(1.1);
+            filter: drop-shadow(0 0 30px #FFD700);
+            animation: none;
+        }
+
+        svg {
+            fill: #FFD700;
+            width: 100px;
+            height: 100px;
+        }
+
+        /* ETICHETTA CAA VERDE (AZIONE) */
+        .etichetta-caa { 
+            background: white; 
+            color: black; 
+            padding: 12px; 
+            border-radius: 8px; 
+            margin-top: 15px; 
+            font-size: 18px; 
+            font-weight: bold; 
+            border: 5px solid #2ecc71; 
+            width: 140px;
+            text-align: center; 
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+    </style>
+
+    <audio id="audio-hover" src="hover_tick.mp3"></audio>
+    <audio id="audio-click" src="arpa_click.mp3"></audio>
+
+    <script>
+        function speak(testo) {
+            window.speechSynthesis.cancel();
+            const msg = new SpeechSynthesisUtterance();
+            msg.text = testo;
+            msg.lang = 'it-IT';
+            msg.rate = 0.8; 
+            window.speechSynthesis.speak(msg);
+        }
+
+        function handleHover() {
+            document.getElementById('audio-hover').play().catch(()=>{});
+            speak("Entra");
+        }
+
+        function naviga() {
+            document.getElementById('audio-click').play().catch(()=>{});
+            setTimeout(() => { window.location.href='mappa.html'; }, 400);
+        }
+    </script>
+</head>
+<body>
+
+    <h1>LA BOTTEGA MEDIOEVALE DIGITALE 2.0</h1>
+
+    <div class="icona-gold" onclick="naviga()" onmouseenter="handleHover()">
+        <svg viewBox="0 0 24 24">
+            <path d="M12,2L14.5,9H21.5L16,13L18.5,20L12,16L5.5,20L8,13L2.5,9H9.5L12,2M12,5.27L10.53,9.47L6.07,9.47L9.68,12.09L8.31,16.31L12,13.63L15.69,16.31L14.32,12.09L17.93,9.47L13.47,9.47L12,5.27Z" />
+        </svg>
+        <div class="etichetta-caa">ENTRA</div>
+    </div>
+
+</body>
+</html>
